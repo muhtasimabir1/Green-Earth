@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Earth</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">Green Earth</div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#trees" class="nav-link">Gallery</a>
+                <a href="#plant" class="nav-link">Plant a Tree</a>
+            </div>
+            <button class="get-started-btn" onclick="scrollToSection('#trees')">Plant a Tree</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Plant a Tree, Grow a Future</h1>
+                <p class="hero-subtitle">Join our mission to plant 1 million trees and help fight climate change. Every tree planted will be a symbol of hope for future generations.</p>
+                <button class="hero-btn" onclick="scrollToSection('#trees')">Get Involved</button>
+            </div>
+            <div class="hero-decoration">
+                <img src="attached_assets/hero-leaf1_1758814233133.png" alt="Palm leaf" class="hero-leaf-left">
+                <img src="attached_assets/hero-leaf2_1758814233134.png" alt="Palm leaf" class="hero-leaf-right">
+            </div>
+        </div>
+    </section>
+
+    <!-- Choose Your Trees Section -->
+    <section class="choose-trees" id="trees">
+        <div class="trees-container">
+            <h2 class="trees-title">Choose Your Trees</h2>
+            <div class="trees-layout">
+                <!-- Categories Sidebar -->
+                <div class="categories-sidebar">
+                    <h3 class="categories-title">Categories</h3>
+                    <div class="category-loading" id="category-loading">
+                        <div class="spinner"></div>
+                    </div>
+                    <div class="category-list" id="category-list">
+                        <button class="category-btn active" data-category="all">All Categories</button>
+                    </div>
+                </div>
+                
+                <!-- Trees Grid -->
+                <div class="trees-main">
+                    <div class="tree-loading" id="tree-loading">
+                        <div class="spinner"></div>
+                        <p>Loading trees...</p>
+                    </div>
+                    <div class="tree-grid" id="tree-grid"></div>
+                </div>
+                
+                <!-- Cart Panel -->
+                <div class="cart-panel">
+                    <div class="cart-header">
+                        <h3>Your Cart</h3>
+                    </div>
+                    <div class="cart-content">
+                        <div class="cart-empty" id="cart-empty">
+                            <p>Your cart is empty</p>
+                        </div>
+                        <div class="cart-items" id="cart-items"></div>
+                        <div class="cart-total" id="cart-total-section" style="display: none;">
+                            <div class="total-amount">
+                                <span>Total: </span>
+                                <span id="cart-total">$0.00</span>
+                            </div>
+                            <button class="checkout-btn">Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About the Campaign -->
+    <section class="about-campaign">
+        <div class="about-container">
+            <h2 class="about-title">About the Campaign</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="attached_assets/about_1758814233131.png" alt="Green plant">
+                </div>
+                <div class="about-text">
+                    <p>Green Earth is a volunteer environmental organization working to address climate change through reforestation efforts. By planting the campaign, we help communities, wildlife and the planet.</p>
+                    <p>Over the years, we've seen how trees can transform entire ecosystems, provide shelter for wildlife, and create sustainable livelihoods for communities.</p>
+                    <ul>
+                        <li>• Restore natural habitats</li>
+                        <li>• Support local communities</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Impact -->
+    <section class="impact-section">
+        <div class="impact-container">
+            <h2 class="impact-title">Our Impact</h2>
+            <div class="impact-cards">
+                <div class="impact-card">
+                    <h3 class="impact-number">500K+</h3>
+                    <p class="impact-label">Trees Planted</p>
+                </div>
+                <div class="impact-card">
+                    <h3 class="impact-number">120+</h3>
+                    <p class="impact-label">Countries</p>
+                </div>
+                <div class="impact-card">
+                    <h3 class="impact-number">30+</h3>
+                    <p class="impact-label">Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plant a Tree Today -->
+    <section class="plant-form-section" id="plant">
+        <div class="form-container">
+            <h2 class="form-title">Plant a Tree Today</h2>
+            <form class="tree-form" id="tree-form">
+                <input type="text" name="name" placeholder="Enter your full name" required>
+                <input type="email" name="email" placeholder="Enter your email address" required>
+                <input type="number" name="treeCount" placeholder="Number of trees" min="1" required>
+                <textarea name="message" placeholder="Enter your message (optional)" rows="4"></textarea>
+                <button type="submit" class="submit-btn">Plant Now</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2024 Green Earth. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Tree Modal -->
+    <div class="modal" id="tree-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tree Details</h3>
+                <button class="modal-close" id="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
